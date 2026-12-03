@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">59.74.174.150</domain>
+        <domain includeSubdomains="false">jwsso.xust.edu.cn</domain>
+    </domain-config>
+</network-security-config>

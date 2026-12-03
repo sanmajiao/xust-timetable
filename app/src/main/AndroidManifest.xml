@@ -1,0 +1,69 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <uses-permission android:name="cn.sanmajiao.xustschedule.pdf.USE"/>
+  <queries><package android:name="cn.sanmajiao.xustschedule.pdf"/></queries>
+  <application android:label="西科课表" android:icon="@drawable/ic_launcher" android:allowBackup="false" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config" android:theme="@style/AppTheme">
+    <receiver android:name=".ClassQuiet" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+        <action android:name="android.intent.action.TIME_SET"/>
+        <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+        <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
+        <action android:name="android.app.action.NOTIFICATION_POLICY_ACCESS_GRANTED_CHANGED"/>
+      </intent-filter>
+    </receiver>
+    <service android:name=".ClassQuietRule" android:permission="android.permission.BIND_CONDITION_PROVIDER_SERVICE"
+        android:exported="true" android:label="上课免打扰">
+      <intent-filter>
+        <action android:name="android.service.notification.ConditionProviderService"/>
+      </intent-filter>
+    </service>
+    <provider android:name=".ExportShareProvider" android:authorities="${applicationId}.exports" android:exported="false" android:grantUriPermissions="true"/>
+    <receiver android:name=".Widget1x2" android:exported="true" android:label="西科课表 1×2（下节课）">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_1x2"/>
+    </receiver>
+    <receiver android:name=".Widget2x1" android:exported="true" android:label="西科课表 2×1（下节课）">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_2x1"/>
+    </receiver>
+    <receiver android:name=".Widget2x2" android:exported="true" android:label="西科课表 2×2（今日课表）">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_2x2"/>
+    </receiver>
+    <receiver android:name=".Widget4x2" android:exported="true" android:label="西科课表 4×2（今日全览）">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_4x2"/>
+    </receiver>
+    <receiver android:name=".WidgetSystemReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+        <action android:name="android.intent.action.TIME_SET"/>
+        <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+        <action android:name="android.intent.action.DATE_CHANGED"/>
+      </intent-filter>
+    </receiver>
+    <activity android:name=".PortalActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden"/>
+    <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
+
+

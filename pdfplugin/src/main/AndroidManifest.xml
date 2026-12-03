@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- 只有与本插件同签名的应用（西科课表）才能绑定解析服务。 -->
+  <permission android:name="cn.sanmajiao.xustschedule.pdf.USE" android:protectionLevel="signature"/>
+  <application android:label="西科课表 PDF 支持" android:allowBackup="false" android:hasCode="true">
+    <service android:name=".PdfService" android:exported="true" android:permission="cn.sanmajiao.xustschedule.pdf.USE"/>
+  </application>
+</manifest>

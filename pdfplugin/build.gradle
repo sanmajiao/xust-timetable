@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 可选「PDF 支持」插件：无桌面图标，只提供受签名保护的解析服务，供主应用绑定。
+// 主应用不依赖本模块；未安装时主应用的其他导入方式照常工作。
+android {
+    namespace 'cn.sanmajiao.xustschedule.pdf'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'cn.sanmajiao.xustschedule.pdf'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['org/bouncycastle/pqc/crypto/picnic/*.properties',
+                         'org/bouncycastle/pqc/crypto/sike/*.properties']
+        }
+    }
+
+    buildTypes {
+        preview {
+            initWith release
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
