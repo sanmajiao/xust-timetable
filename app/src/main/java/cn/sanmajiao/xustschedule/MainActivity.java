@@ -42,6 +42,7 @@ public final class MainActivity extends Activity {
     private boolean storageReadable = true;
     private boolean showInactive;
     private boolean toolsExpanded;
+    private boolean pendingPinWidget;
     private int week;
     private LinearLayout root;
     private LinearLayout headerPanel;
@@ -67,6 +68,20 @@ public final class MainActivity extends Activity {
         exams = new ExamFlow(this, () -> { ScheduleWidgetProvider.refreshAll(this); render(true); });
         quietSettings = new ClassQuietSettings(this);
         calendarRefresh = new CalendarRefresh(this, SchoolProfile.DEFAULT.zone(), this::onCalendarChanged);
+        consumePinIntent(getIntent());
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        consumePinIntent(intent);
+    }
+
+    private void consumePinIntent(Intent intent) {
+        if (intent != null && WidgetPinFlow.ACTION_PIN_WIDGET.equals(intent.getAction())) {
+            pendingPinWidget = true;
+            setIntent(new Intent(intent).setAction(null));
+        }
     }
 
     @Override protected void onStart() {
@@ -90,6 +105,10 @@ public final class MainActivity extends Activity {
         quietSettings.refresh();
         ClassQuiet.refresh(this);
         ScheduleWidgetProvider.refreshAll(this);
+        if (pendingPinWidget) {
+            pendingPinWidget = false;
+            WidgetPinFlow.show(this);
+        }
     }
 
     @Override protected void onDestroy() {
@@ -392,16 +411,19 @@ public final class MainActivity extends Activity {
     private void settings() {
         Schedule.Term term = term();
         String[] items = term == null
-                ? new String[]{"上课免打扰", "新建学期", "检查更新"}
-                : new String[]{"导出课表", "校正第 1 周周一", "校正每节课时间", "上课免打扰", "新建学期", "检查更新"};
+                ? new String[]{"添加桌面小组件", "上课免打扰", "新建学期", "检查更新"}
+                : new String[]{"导出课表", "添加桌面小组件", "校正第 1 周周一", "校正每节课时间", "上课免打扰", "新建学期", "检查更新"};
         new AlertDialog.Builder(this).setTitle("设置")
                 .setItems(items, (dialog, selected) -> {
-                    if (selected == items.length - 1) updates.manual();
-                    else if (selected == items.length - 2) createTerm();
-                    else if (selected == items.length - 3) quietSettings.show();
-                    else if (selected == 0) exportFlow.show(term, week, exams.items());
-                    else if (selected == 1) termEditor.editStart(term);
-                    else PeriodEditor.show(this, term, this::saveTerm);
+                    switch (items[selected]) {
+                        case "导出课表": exportFlow.show(term, week, exams.items()); break;
+                        case "添加桌面小组件": WidgetPinFlow.show(this); break;
+                        case "校正第 1 周周一": termEditor.editStart(term); break;
+                        case "校正每节课时间": PeriodEditor.show(this, term, this::saveTerm); break;
+                        case "上课免打扰": quietSettings.show(); break;
+                        case "新建学期": createTerm(); break;
+                        case "检查更新": updates.manual(); break;
+                    }
                 }).setNegativeButton("关闭", null).show();
     }
 

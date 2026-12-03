@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="pin_widget"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_widget"
+        android:shortcutShortLabel="@string/shortcut_widget_short"
+        android:shortcutLongLabel="@string/shortcut_widget_long">
+        <intent
+            android:action="cn.sanmajiao.xustschedule.ACTION_PIN_WIDGET"
+            android:targetPackage="cn.sanmajiao.xustschedule"
+            android:targetClass="cn.sanmajiao.xustschedule.MainActivity"/>
+    </shortcut>
+</shortcuts>

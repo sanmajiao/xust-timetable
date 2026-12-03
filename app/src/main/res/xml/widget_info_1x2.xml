@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:description="@string/widget_desc_1x2"
     android:initialLayout="@layout/widget_1x2"
     android:minWidth="56dp"
     android:minHeight="110dp"
+    android:previewLayout="@layout/widget_1x2"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="1"
     android:targetCellHeight="2"

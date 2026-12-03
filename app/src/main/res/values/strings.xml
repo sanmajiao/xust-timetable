@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_widget_short">添加小组件</string>
+    <string name="shortcut_widget_long">添加桌面小组件</string>
+    <string name="widget_desc_1x2">竖向显示当前或下一节课程，支持按钮翻页</string>
+    <string name="widget_desc_2x1">横向显示当前或下一节课程，支持按钮翻页</string>
+    <string name="widget_desc_2x2">方形展示今日课表与考试，支持页内与跨天翻页</string>
+    <string name="widget_desc_4x2">宽幅四格展示今日课表与考试，支持翻页</string>
+</resources>

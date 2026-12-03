@@ -27,7 +27,7 @@
 
 ## 桌面小组件
 
-长按桌面空白处添加小组件，在「西科课表」下提供 4 种规格，均支持按钮翻页且可点击进入主应用：
+长按桌面空白处添加小组件，或**长按应用图标 → 点击「添加小组件」**（也可进入应用内「设置 → 添加桌面小组件」）一键添加，在「西科课表」下提供 4 种规格，均支持按钮翻页且可点击进入主应用：
 
 - `1×2（下节课）`、`2×1（下节课）`：聚焦展示当前正在上或下一节课程/考试，点击 `‹` / `›` 前后切课，点击日期或状态可一键回到当前课程。
 - `2×2（今日课表）`、`4×2（今日全览）`：展示当日课程与考试安排（`2×2` 每页 3 条，`4×2` 四格展示每页 4 条）；点击 `›` 先翻至当天下一页，翻完后自动切换到下一天，点击顶部日期可一键回到今天。
@@ -83,7 +83,7 @@ $env:JAVA_HOME = '<你的 JDK 17 路径>'
 | `PortalJson`、`portal-json.js` | 在当前校方会话内读取个人课表 JSON。 |
 | `PdfPlugin`、`pdfplugin` | 可选的本机 PDF 解析服务与下载入口。 |
 | `TimetableExporter`、`TimetablePdfWriter`、`ExportShareProvider`、`ExportFlow` | 多格式课表导出、原生矢量 PDF 生成与安全临时分享；从设置菜单移除即可独立停用。 |
-| `ScheduleWidgetModel`、`ScheduleWidgetStore`、`ScheduleWidgetProvider`、`Widget1x2`/`2x1`/`2x2`/`4x2`、`WidgetSystemReceiver` | 桌面小组件状态计算、翻页与定时刷新；移除清单 Receiver 即可独立停用。 |
+| `ScheduleWidgetModel`、`ScheduleWidgetStore`、`ScheduleWidgetProvider`、`Widget1x2`/`2x1`/`2x2`/`4x2`、`WidgetSystemReceiver`、`WidgetPinFlow` | 桌面小组件状态计算、翻页、定时刷新与长按/设置一键添加入口；移除清单 Receiver 与快捷方式即可独立停用。 |
 | `TermEditor`、`PeriodEditor` | 学期日期和节次时间。 |
 | `CourseEditor`、`CourseWeekSelection`、`CourseDetails` | 课程编辑、上课周选择和详情。 |
 | `TimetableWeek`、`CalendarRefresh`、`TimetableView` | 当前周计算、日期变更刷新和课表布局。 |
